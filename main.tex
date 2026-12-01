@@ -20,13 +20,14 @@
 \newcommand{\C}{\mathbb C}
 \newcommand{\cO}{\mathcal O}
 \newcommand{\Gm}{\mathbb G_m}
+\newcommand{\mm}{\mathfrak m}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \theoremstyle{definition}
-\newtheorem{Lem}{Lemma}
-\newtheorem{Prop}{Proposition}
-\newtheorem{Thm}{Theorem}
+\newtheorem{Thm}{Theorem}[section]
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Lem}[Thm]{Lemma}
 \numberwithin{equation}{section}
 
 \title{タイトル}
@@ -40,6 +41,7 @@
 
 
 \section{Picard数1の場合の分類（仮）}
+\subsection{3つの小解消}
 \begin{Prop} \label{prop1}
     $Y$をトーラス固定点を持つ滑らかな4次元トーリック半射影的Calabi-Yau多様体で，$\rank\Pic(Y)=1$とする．
     このとき$Y$は次のいずれかと同型になる：
@@ -279,6 +281,127 @@ $\mathfrak m$を8つの1次単項式$a_{ijk}$で生成される極大イデア�
     以上より$V_{ab}$はtilting bundleなので，\cite[Corollary 4.15]{IW}より$X$のNCCRとなる．
 \end{proof}
 
+\subsection{束実現のないNCCR}
+$M_{1,1}, M_{0,-1}, M_{-1,0}$を$C_{xy},C_{xz},C_{yz}$とおき，さらにそれぞれの第1sygyzyを$F_{xy},F_{xz},F_{yz}$とする．
+$C_{xy}$の単項式$x^\alpha y^\beta z^\gamma$について，次数$(|\alpha|-|\gamma|,|\beta|-|\gamma|)=(1,1)$より$|\alpha|,|\beta|\geq 1$が従うので，
+$x_iy_j$をくくり出すことができ，残りは$R_0$の元である．よって，$C_{xy}$の最小生成元として$x_iy_j$をとることができる．
+\begin{equation}\label{eq4}
+    0\longrightarrow F_{xy}\longrightarrow R_0^4\xrightarrow{(x_iy_j)} C_{xy}\longrightarrow 0.
+\end{equation}
+
+\begin{Prop}
+    $M_{\rm sym}=R_0\oplus F_{xy}\oplus F_{xz}\oplus F_{yz}$はMCM加群であり，$\Lambda_{\rm sym}=\End(M_{\rm sym})$はNCCRである．
+\end{Prop}
+\begin{proof}
+    Iyama-Wemyss \cite[Theorem 6.10(2), Corollary 6.11]{IWmutation}より，$\Lambda_{\rm sym}$は$\End(C_{\rm sym})$と導来同値であり，NCCRを与える．
+    よって$\End(M_{\rm sym})$はMCMなので，その直和因子$\Hom(R_0, M_{\rm sym})\simeq M_{\rm sym}$もMCMである．
+\end{proof}
+
+\begin{Prop}
+    頂点での完備化$R=\widehat{(R_0)_\mm}$上での直和分解
+    \begin{equation}
+        \widehat M_{\rm sym}=R\oplus\widehat F_{xy}\oplus\widehat F_{xz}\oplus\widehat F_{yz}
+    \end{equation}
+    は基本的である．つまり，各直和因子は直既約で，互いに同型でない．
+\end{Prop}
+\begin{proof}
+    まず，$\underline{\End}(C_{xy})$を計算する．
+    $C_{xy}$は反射的なのでtorsion-freeで，階数1なので$\operatorname{Frac}(R_0)$の部分化群と見なせる．
+    任意の$f\in\End(C_{xy})$はある$a\in\operatorname{Frac}(R_0)$によって$a$倍写像として表せるが，
+    行列式のトリックより$a$は$R_0$上整であり，$R_0$の正規性より$a\in R_0$を得る．よって，$\End(C_{xy})=R$．
+    このうち自由加群を経由するものは，$c\mapsto\varphi(c)\,c'$（$\varphi\in C^*, c'\in C$）の和として書けるので，イデアル$C_{xy}^*C_{xy}$をなす．
+    $C_{xy}^*=M_{-1,-1}$より$C_{xy}^*C_{xy}=(x_iy_j\cdot z_k)=\mm$．したがって，
+    \begin{equation}
+        \underline{\End}(C_{xy})=C_{xy}/\mm=\C.
+    \end{equation}
+    Gorenstein環上のMCM加群の安定圏では、syzygyをとる操作が自己同値になる（Buchweitz \cite{Buchweitz}）ので，
+    \begin{equation}
+        \underline{\End}(F_{xy})\cong\underline{\operatorname{End}}(C_{xy})=\mathbb C.
+    \end{equation}
+
+    $F_{xy}$が自由加群$R$を直和因子に持ったとする．このとき射影$p:F_{xy}\to R$が取れる．
+    $R$はGorenstein，$C_{xy}$はMCM加群なので，$\Ext(C_{xy},R)=0$である．
+    よって，短完全列$0\to F_{xy}\to R^4\to C_{xy}\to0$に$\Hom(-,R)$をあてると$\Hom(R^4,R)\to\Hom(F,R)$が全射であり．$p$は$\iota:F\hookrightarrow R^4$に沿って持ち上がる．
+    しかし，$\iota(F)\subset\mm R^4$なので$p(F)\subset\mm$となり，$p$の全射性に矛盾する．したがって$F_{xy}$は自由加群を直和因子に持たない．
+
+    非自明な分解$F=A\oplus B$があったとする．ここで$A,B$は自由でないから，安定圏でも0とならず，
+    $\underline{\End}(F)=\C$が$A$と$B$への射影という二つの非零な直交冪等元を持つことになり矛盾．ゆえに$F_{xy}$は直既約である．
+    以上は$F_{xz}, F_{yz}$についても同様である．
+
+    各直和因子が相異なることは，次のProposotion \ref{prop3}から従う．
+\end{proof}
+
+\begin{Prop}\label{prop3}
+    $Y=Y_{12}, Z=\PP^1\times\PP^1$とし，
+    \begin{equation}
+        F_0=\ker(\cO_Z^4\to\cO_Z(1,1))
+    \end{equation}
+    とおく．$F_{xy}$の回収は$\pi^*F_0$である．
+
+    また，$F_{xz},F_{yz}$の回収$G_x,G_y$はベクトル束であり，
+    \begin{equation}
+        \begin{aligned}
+            0\longrightarrow \mathcal O(-1,0)^2\longrightarrow G_x\longrightarrow \mathcal O(2,1)\longrightarrow 0\\
+            0\longrightarrow \mathcal O(0,-1)^2\longrightarrow G_y\longrightarrow \mathcal O(1,2)\longrightarrow 0
+        \end{aligned}
+    \end{equation}
+    を満たす．$M_{\rm sym}$の$Y_{12}$への回収$V_{12}$は$Z$上で
+    \begin{equation}\label{eq5}
+        V_{12}|_Z=\cO\oplus F_0\oplus(\cO(-1,0)^2\oplus\cO(2,1))\oplus(\cO(0,-1)^2\oplus\cO(1,2))
+    \end{equation}
+    と分裂する．
+\end{Prop}
+\begin{proof}
+    (\ref{eq4})の後半を$Y$上の層の射$\cO_Y^4\xlongrightarrow{(a_ib_j)}L_{ab}$として書いて，その核を考える．
+    頂点の外では元の加群と同型で，$Y$は余次元2なので，反射的な層は全体に一意に伸び，これが$F_{ab}$の回収を与える．
+
+    $(a,b)=(x,y)$の場合，$\cO^4\xrightarrow{(x_iy_j)}\cO(1,1)$の成分$x_iy_j$はすべて底空間$Z$から引き戻したもので，$\PP\times\PP$上に共通零点を持たない．
+    よって，これは全射で，核は$Z$上の核の引き戻しとして得られる．
+
+    $F_{xz}$について考える．$\cO^4\xrightarrow{(x_iz_j)}\cO(0,-1)$を
+    \begin{equation}
+        \cO^4\ \xrightarrow{\ \varphi_1\ }\ \cO(1,0)^{\oplus2}\ \xrightarrow{\ \varphi_2=(z_0,z_1)\ }\ \cO(0,-1)
+    \end{equation}
+    と分解する．
+    $\varphi_1$はEuler列$0\to\cO(-1,0)\to\cO^2\xrightarrow{(x_0,x_1)}\cO(1,0)\to0$の後半を2つ並べたものなので全射である．
+    $z_0,z_1$は局所的に正則列をなすのでKoszul複体
+    \begin{equation}
+        0\longrightarrow\cO(2,2)\xrightarrow{\binom{-z_1}{z_0}}\cO(1,1)^2\xrightarrow{(z_0,z_1)}\cO\longrightarrow\cO_Z\longrightarrow0
+    \end{equation}
+    が存在し，これを$\cO(0,-1)$で捻って
+    \begin{equation}
+        0\longrightarrow\cO(2,1)\longrightarrow\cO(1,0)^2\xrightarrow{\varphi_2}\cO(0,-1)
+    \end{equation}
+    を得る．
+    よって$\varphi_1, \varphi_2$の核はそれぞれ$\cO(-1,0)^2, \cO(2,1)$で，$G_x=\ker(\varphi_2\varphi_1)$は
+    \begin{equation}
+        0\longrightarrow\cO(-1,0)^2\to G_x\longrightarrow\cO(2,1)\longrightarrow 0
+    \end{equation}
+    を満たす．$G_y$も同様である．
+
+    $Z$上に制限してもこの完全列は保たれ，$\Ext(\cO(2,1),\cO(-1,0)^2)=H^1(V,\cO(-3,-1))^2=0$となる．
+    よって，$G_x|_Z=\cO(-1,0)^2\oplus\cO(2,1)$となる．
+\end{proof}
+
+\begin{Lem}
+    (\ref{eq5})の右辺の各因子を$W_R, W_{xy}, W_{xz}, W_{yz}$とおく．このとき，
+    \begin{equation}
+        \dim H^2(Z,\mathcal Hom(W_s,W_t))=
+        \begin{cases}
+            2       & \text{if $\{s,t\}=\{xz,yz\}$,} \\
+            0       & \text{otherwise.}
+        \end{cases}
+    \end{equation}
+    また，$n\ge1$ に対して
+    \begin{equation}
+        H^2(Z,\mathcal End(W)(n,n))=0.
+    \end{equation}
+\end{Lem}
+\begin{proof}
+    
+\end{proof}
+
+
 
 
 \begin{thebibliography}{99}
@@ -300,6 +423,12 @@ $\mathfrak m$を8つの1次単項式$a_{ijk}$で生成される極大イデア�
     Maximal modifications and Auslander--Reiten duality for non-isolated singularities,
     \emph{Invent. Math.} \textbf{197} (2014), 521--586;
     arXiv:1007.1296v4.
+
+    \bibitem{Buchweitz}
+    R.-O.~Buchweitz,
+    Maximal Cohen--Macaulay modules and Tate cohomology over Gorenstein rings,
+    1986年の原稿; 刊行版は \emph{Mathematical Surveys and Monographs},
+    vol.~262, American Mathematical Society, 2021.
     
 \end{thebibliography}
 
