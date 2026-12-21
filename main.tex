@@ -1,6 +1,7 @@
 \documentclass[a4paper,uplatex,11pt]{jsarticle}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
+\usepackage{mathtools,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \DeclareMathOperator{\Cl}{Cl}
 \DeclareMathOperator{\Cone}{Cone}
 \DeclareMathOperator{\Div}{Div}
@@ -185,8 +186,113 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
 \end{proof}
 
 
-\section{$\Lambda$のCohen-Macaulay性}
+\section{\texorpdfstring{$\Lambda$}{Lambda}のCohen-Macaulay性}
 この節では$\Lambda$がCohen-Macaulayであることを示す．
+
+\begin{Prop}
+    $M_{p,q}$がMCMであるための必要十分条件は
+    \begin{equation}
+        |p|\le1,\qquad |p+q|\le3,\qquad |q-2p|\le3
+    \end{equation}
+    である．特に$\Lambda$はMCMである．
+\end{Prop}
+\begin{proof}
+    $R$の無縁イデアルを$\mm$とする．
+    局所コホモロジーは次数ごとに分解し，その台は閉集合なので，MCMでない点の集合は閉集合かつトーラス不変である．よって空でなければトーラス固定点$\mm$を含む．
+    したがって，$M_{p,q}$がMCMであることを確かめるには$\mm$における局所コホモロジー$H^j_{\mm}(M_{p,q})$が$j=0,1,2,3$に対して成り立つことと同値である．
+    反射性より$j=0,1$では成り立つので，$j=2,3$について確認すれば良い．
+
+    $b=(0,0,p,0,0,q),\ m\in M$に対し，
+    \begin{equation}
+        I(m)=\{i\in\{1,\dots,6\}\mid \langle m,v_i\rangle< b_i\}
+    \end{equation}
+    と定める．$P$の境界を$K$，全ての頂点が$I(m)$に属するような$K$の単体からなる複体を$K_{I(m)}$とする．
+    \cite[Corollary 2.2]{perling}より
+    \begin{equation}
+        H^j_{\mm}(T_b)_m \simeq \widetilde H^{j-2}(K_{I(m)};\C), \qquad j=2,3
+    \end{equation}
+    である．
+    
+    $S^0_{ij}$で頂点$i,j$の2点からなる離散集合を表す．$\Delta=S^0_{12}\ast S^0_{35}\ast S^0_{46}$と定めると，
+    \begin{equation}
+        K=\Delta\cup[1345]
+    \end{equation}
+    と表せる．ここで，$[ijkl]$は頂点$\{i,j,k,l\}$の全ての部分集合を面として持つ単体を表す．
+
+    $\Delta_I=(S^0_{12})_I\ast(S^0_{35})_I\ast(S^0_{46})_I$なので，
+    $(S^0_{12})_I, (S^0_{35})_I, (S^0_{46})_I$のいずれかが1点ならその点を頂点をとする錐になり，可縮である．
+    そうでない場合，$S^0$の$k$個のjoinは$S^{k-1}$なので，
+    \begin{align}
+        \widetilde H^0(\Delta_{I(m)};\C)\ne0\ &\Longleftrightarrow\ I=12, 35, 46,\\
+        \widetilde H^1(\Delta_{I(m)};\C)\ne0\ &\Longleftrightarrow\ I=1235, 1246, 3456.
+    \end{align}
+    $K$は$\Delta$に辺$35$と面$135,145$を加えたものであり，$K_{I(m)}$と$\Delta_{I(m)}$がホモトピー同値でないのは$[1345]_{I(m)}=[35]$のときのみである．
+    そのような$I$は$35,235,356,2356$の4通りであるが，このうち$I=35$では可縮となり，それ以外では1次のコホモロジーが現れる．
+    以上より，
+    \begin{align}
+        \widetilde H^0(K_{I(m)};\C)\ne0\ &\Longleftrightarrow\ I=12, 46,\\
+        \widetilde H^1(K_{I(m)};\C)\ne0\ &\Longleftrightarrow\ I=1235, 1246, 3456, 235, 356, 2356.
+    \end{align}
+
+    $I(m)$が上記の$I$のいずれかに一致するような$m\in M$が存在することは，$p,q$に関する不等式の条件に変換できる．
+    $I=I(m)$を満たす$m$に対して$z=b-Vm$とおくと，
+    \begin{itemize}
+        \item $i\in I$ に対して $z_i\ge1$
+        \item $i\not\in I$ に対して $z_i\le0$
+        \item $Qz=Qb-QVm=(p,q)$
+    \end{itemize}
+    が成り立つ．逆にこの3条件を満たす$z\in\Z^6$が存在すれば，
+    $b-z\in \operatorname{Ker}Q=\operatorname{Im}V$より$I(m)=I$を満たす$m$が存在する．
+    よって，$i\in I$のとき$\beta'_i=\beta_i$，$i\notin I$のとき$\beta'_i=-\beta_i$とおくと，これは
+    \begin{equation}\label{notMCM}
+        (p,q)\ \in\ \sum_{i\in I}\beta_i+\Z_{\ge0}\,\beta'_i
+    \end{equation}
+    と同値である．
+
+    $I=12$の場合，(\ref{notMCM})の右辺第1項は$\beta_1+\beta_2=(-1,-3)$であり，
+    $\beta'_i$はいずれも2つの座標の和が0以下なので，右辺に入る$(p,q)$について$p+q\leq-4$が成り立つ．
+    他の各$I$についても同様の計算をして，以下の不等式を得る：
+    \begin{table}[h]
+        \centering
+        \begin{minipage}{0.3\textwidth}
+            \centering
+            \begin{tabular}{cc}
+                \toprule
+                $I$&必要な条件\\
+                \midrule
+                $12$&$p+q\le-4$\\
+                $235$&$p\ge2$\\
+                $1235$&$q-2p\le-4$\\
+                $1246$&$p\le-2$\\
+                \bottomrule
+            \end{tabular}
+        \end{minipage}
+        \begin{minipage}{0.3\textwidth}
+            \centering
+            \begin{tabular}{cc}
+                \toprule
+                $I$&必要な条件\\
+                \midrule
+                $46$&$q-2p\ge4$\\
+                $356$&$p\ge2$\\
+                $2356$&$p\ge2$\\
+                $3456$&$p+q\ge4$\\
+                \bottomrule
+            \end{tabular}
+        \end{minipage}
+        \caption{各$I$によってMCM性が破れるための必要条件}
+    \end{table}
+
+    よって，$|p|\le1,\qquad |p+q|\le3,\qquad |q-2p|\le3$を満たす$(p,q)$に対して$M_{p,q}$はMCMである．
+
+    逆に，この条件を満たさない$(p,q)$については$M_{p,q}$がMCMでないことが確かめられる．
+    実際，$p\geq2$なら$I=2356$について$\beta_2+\beta_3+\beta_5+\beta_6=(2,1)$に
+    $\beta'_2=(0,-1), \beta'_3=(1,0), \beta'_6=(0,1)$の非負整数係数線型結合を加えて$(p,q)$を実現できる．
+    同様に，$p\leq-2$なら$I=1246$によって実現され，
+    残る$|p|\leq1$の範囲では，$p+q\geq4$なら$I=3456$，$p+q\leq-4$なら$I=12$，$p-2q\geq4$なら$I=46$，$p-2q\leq-4$なら$I=1235$によって実現される．
+\end{proof}
+    
+
 
 % \section{Picard数1の場合の分類（仮）}
 % \subsection{3つの小解消}
@@ -577,7 +683,15 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     Maximal Cohen--Macaulay modules and Tate cohomology over Gorenstein rings,
     1986年の原稿; 刊行版は \emph{Mathematical Surveys and Monographs},
     vol.~262, American Mathematical Society, 2021.
-    
+
+    \bibitem{perling}
+    M. Perling,
+    \emph{Divisorial cohomology vanishing on toric varieties},
+    Doc. Math. \textbf{16} (2011), 209--251.
+    \url{https://doi.org/10.4171/DM/331}.
+    本文の参照番号は公刊版による。
+    \url{https://ftp.gwdg.de/pub/misc/EMIS/journals/DMJDMV/vol-16/07.pdf}.
+
 \end{thebibliography}
 
 \end{document}
