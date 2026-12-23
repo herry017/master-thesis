@@ -9,6 +9,7 @@
 \DeclareMathOperator{\Ext}{Ext}
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\pd}{pd}
 \DeclareMathOperator{\Pic}{Pic}
 \DeclareMathOperator{\Proj}{Proj}
 \DeclareMathOperator{\Qcoh}{Qcoh}
@@ -43,6 +44,7 @@
 \maketitle
 
 \section{設定と主定理}
+
 \begin{Def}
     $R$を正規Gorenstein整域とする．
     有限生成反射的$R$加群$\mathcal M\ne0$の自己準同型環$\Lambda=\End_R(\mathcal M)$が，
@@ -71,6 +73,7 @@
 
 
 \section{構成}
+
 $N=\Z^4$，$M=N^\vee$とし，$N$の6つの元
 \begin{equation}
     \begin{split}
@@ -83,7 +86,7 @@ $N=\Z^4$，$M=N^\vee$とし，$N$の6つの元
     R=\C[\sigma^\vee\cap M],\quad X=\Spec R
 \end{equation}
 とする．$\sigma$は4次元かつ強凸で，$v_i$の最後の座標がいずれも1なので，$X$は正規Gorenstein整域である．
-$v_i$で生成される1次元錐に対応する素因子を$D_i$とする．
+$v_i$で生成される1次元錐に対応する素因子を$D_i$とする．$v_i$は各1次元錐の原始的生成元になっている．
 
 $v_i$を縦に並べた$6\times 4$行列を$V$とする．完全列
 \begin{equation}\label{seq01}
@@ -118,7 +121,8 @@ $b\in\Z^6$に対して
 \begin{equation}
     M_{p,q}\simeq A_{(-p,-q)}
 \end{equation}
-が得られる．$\Hom(\cO_X(D),\cO_X(D'))=\cO(D'-D)$より，$\Hom_R(M_s,M_t)\simeq M_{t-s}$である．
+が得られる．${\mathcal Hom}(\cO_X(D),\cO_X(D'))=\cO(D'-D)$より，$\Hom_R(M_s,M_t)\simeq M_{t-s}$である．
+この同型で写像の合成は積に対応する．
 
 \begin{equation}
    S=\{(0,0),(0,1),(0,2),(0,3),(1,2)\},\quad \mathcal M=\bigoplus_{s\in S}M_s,\quad \Lambda=\End_R(\mathcal M)
@@ -147,7 +151,7 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
 \end{Prop}
 \begin{proof}
     Proposition \ref{prop01}より，解消は扇の分割によって与えられる．
-    クレパントであることは全ての1次元錐が高さ1であることと同値なので，
+    クレパントであることは面として現れる全ての1次元錐が高さ1であることと同値なので，
     $P$を格子点を頂点とする原始四面体に分割すればよい．
     $P$の頂点の最初の座標はいずれも0か1であり，$P$が頂点以外の格子点を含まないことは容易にわかる．
     よって分割によって新たな1次元錐が増えることはなく，解消はsmallである．
@@ -291,7 +295,100 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     同様に，$p\leq-2$なら$I=1246$によって実現され，
     残る$|p|\leq1$の範囲では，$p+q\geq4$なら$I=3456$，$p+q\leq-4$なら$I=12$，$p-2q\geq4$なら$I=46$，$p-2q\leq-4$なら$I=1235$によって実現される．
 \end{proof}
-    
+
+
+\section{\texorpdfstring{$\Lambda$}{Lambda}の大域次元の有限性}
+
+$G=(\C^*)^2$とし，$G$同変$A$加群の圏を$\mathcal A$とする．
+\begin{equation}
+    E_\chi=A\otimes\mathbb C_\chi \in \operatorname{Obj}(\mathcal A), \qquad E_S=\bigoplus_{s\in S}E_s
+\end{equation}
+とおく．
+ここで$\mathbb C_\chi$は$G$の1次元表現で，$g\in G$が$g\cdot v=g^\chi v$と作用するものとする．
+\cite[Lemma 11.1.1]{svdb}より，
+$\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\chi)$に対して
+\begin{equation}\label{svpdCond}
+    \mathrm{gl.dim}\,\Lambda_S<\infty\ \Longleftrightarrow\ \forall\chi\in\Z,\ \pd_{\Lambda_S} \tilde P_\chi<\infty
+\end{equation}
+が成り立つ．$E_s$から$E_\chi$への$G$同変準同型は生成元$1$の像で定まるので，
+\begin{equation}
+    \Hom_{\mathcal A}(E_s,E_\chi) \cong(E_\chi)_s \cong A_{s-\chi} \cong \Hom_R(M_s,M_\chi)
+\end{equation}
+である．よって，$P_\chi=\operatorname{Hom}_R(\mathcal M,M_\chi)$とおけば$\Lambda=\Lambda_S$，$P_\chi=\tilde P_\chi$となり，
+\begin{equation}
+    \mathrm{gl.dim}\,\Lambda<\infty\ \Longleftrightarrow\ \forall\chi\in\Z,\ \pd_\Lambda P_\chi<\infty
+\end{equation}
+が従う．以下，$\pd_\Lambda P_\chi<\infty$を示すことで大域次元の有限性を確かめる．
+
+\begin{Prop}
+    任意の$\chi\in\Z^2$に対して，$\pd_\Lambda P_\chi<\infty$が成り立つ．
+\end{Prop}
+\begin{proof}
+    $F=\{\chi\mid\operatorname{pd}P_\chi<\infty\}$とおき，$F$が$\Z^2$全体に一致することを示す．
+
+    0でない線形形式$\lambda:\Z^2\to\Z$に対し，
+    \begin{equation}
+        I_\lambda=\{i\in\{1,\dots,6\}\mid \lambda(\beta_i)<0\}
+    \end{equation}
+    とおく．$I_\lambda$の元が$i,\:j$のちょうど2つとなる場合を考える．
+    \begin{equation}
+        \lambda(\chi)<\min_{s\in S}\lambda(\beta_s)
+    \end{equation}
+    を満たす$\chi$をとると$\lambda(s-\chi)>0$なので，$A_{s-\chi}$の単項式は$x_i$か$x_j$を必ず含む．
+    $x_i$と$x_j$は互いに素なので，$u=\beta_i,\: v=\beta_j$として完全列
+    \begin{equation}
+        0\to P_{\chi+u+v}\xrightarrow{\scriptsize\begin{pmatrix}-x_j\\x_i\end{pmatrix}}P_{\chi+u}\oplus P_{\chi+v}\xrightarrow{(x_i\:x_j)}P_\chi\to0
+    \end{equation}
+    が得られる．よって，$\chi+u,\:\chi+v,\:\chi+u+v\in F$なら$\chi\in F$となる．
+
+    $s\in S$に対して$P_s$は$\Lambda$の直和因子なので射影次元0である．
+    これらを基点として，上の考察を用いて全ての$\chi=(a,b)$が$F$に属することを帰納的に示す．
+    そのために，以下の6つの$\lambda$を考える：
+
+    \begin{table}[ht]\center
+        \begin{tabular}{cccc}
+            \toprule
+            $\lambda$ & $I_\lambda$ & $u,\:v$ & 適用可能範囲\\
+            \midrule
+            $(1,0)$ & $\{3,5\}$ & $(1,0),\:(1,1)$ & $a<0$\\
+            $(-1,0)$ & $\{1,4\}$ & $(-1,-2),\:(-1,1)$ & $a>1$\\
+            $(0,-1)$ & $\{1,2\}$ & $(-1,-2),\:(0,-1)$ & $b>3$\\
+            $(-1,-1)$ & $\{1,2\}$ & $(-1,-2),\:(0,-1)$ & $a+b>3$\\
+            $(-1,1)$ & $\{4,6\}$ & $(-1,1),\:(0,1)$ & $b<a$\\
+            $(-2,1)$ & $\{4,6\}$ & $(-1,1),\:(0,1)$ & $b<2a$\\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    まず，$\lambda=(-1,-1)$を用いて$(0,0),(0,1),(1,2)\in F$から$(1,3)\in F$を得る．
+    また，$\lambda=(-2,1)$を用いて$(0,2),(0,3),(1,2)\in F$から$(1,1)\in F$を，
+    さらに$\lambda=(-1,1)$を用いて$(0,1),(0,2),(1,1)\in F$から$(1,0)\in F$を得る．
+    これで $0\le a\le1,\:0\le b\le3$について$(a,b)\in F$が示された．
+
+    次に，ここから$\{0,1\}\times\Z_{>3}\in F$を$b>3$に関する帰納法で示す．
+    そのために，$\{0,1\}\times\{b-3,b-2,b-1\}\in F$を仮定して$(0,b),(1,b)\in F$を示せばよい．
+    まず，$\lambda=(1,0)$を用いて$(0,b-3),(0,b-2),(1,b-2)\in F$から$(-1,b-3)\in F$を，
+    $(0,b-2),(0,b-1),(1,b-1)\in F$から$(-1,b-2)\in F$を得る．
+    これにより，$\lambda=(0,-1)$を用いて$(-1,b-3),(-1,b-2),(0,b-1)\in F$から$(0,b)\in F$が，
+    $(0,b-3),(0,b-2),(1,b-1)\in F$から$(1,b)\in F$が得られる．
+
+    $b<0$に対しても，$\{0,1\}\times\{b+1,b+2,b+3\}\in F$を仮定して$(0,b),(1,b)\in F$を示すことによって$\{0,1\}\times\Z_{<0}\in F$を示す．
+    $\lambda=(1,0)$を用いて$(0,b+2),(0,b+3),(1,b+3)\in F$から$(-1,b+2)\in F$を，
+    $(0,b+1),(0,b+2),(1,b+2)\in F$から$(-1,b+1)\in F$を得る．
+    よって，$\lambda=(-1,1)$を用いて$(-1,b+1),(-1,b+2),(0,b+1)\in F$から$(0,b)\in F$が，
+    $(0,b+1),(0,b+2),(1,b+1)\in F$から$(1,b)\in F$が得られる．
+
+    以上より$\{0,1\}\times\Z\in F$であることが示された．
+    ここから，$\lambda=(1,0)$と$\lambda=(-1,0)$を$a$に関して帰納的に用いることによって，$a<0$および$a>1$についても$(a,b)\in F$を得ることができる．
+\end{proof}
+
+
+
+
+
+
+
+
 
 
 % \section{Picard数1の場合の分類（仮）}
@@ -691,6 +788,13 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     \url{https://doi.org/10.4171/DM/331}.
     本文の参照番号は公刊版による。
     \url{https://ftp.gwdg.de/pub/misc/EMIS/journals/DMJDMV/vol-16/07.pdf}.
+
+    \bibitem{svdb}
+    \v{S}. \v{S}penko and M. Van den Bergh,
+    \emph{Non-commutative resolutions of quotient singularities for reductive groups},
+    Invent. Math. \textbf{210} (2017), 3--67.
+    \url{https://doi.org/10.1007/s00222-017-0723-7};
+    \url{https://arxiv.org/abs/1502.05240v3}.
 
 \end{thebibliography}
 
