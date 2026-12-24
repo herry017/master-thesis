@@ -4,6 +4,7 @@
 \usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \DeclareMathOperator{\Cl}{Cl}
 \DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\Conv}{Conv}
 \DeclareMathOperator{\Div}{Div}
 \DeclareMathOperator{\End}{End}
 \DeclareMathOperator{\Ext}{Ext}
@@ -67,7 +68,7 @@
         \item $\Lambda=\End_R(\mathcal M)$は分裂NCCRである．
         \item いかなる$Y$上の部分tilting束$E$に対しても，
             $\End_Y(E)$は$\Lambda$と$R$上森田同値とならない．
-            特に，$\End_Y(E)\simeq_R\Lambda$を満たすtilting束は存在しない．
+            特に，$\End_Y(E)\cong_R\Lambda$を満たすtilting束は存在しない．
     \end{enumerate}
 \end{Thm}
 
@@ -92,7 +93,7 @@ $v_i$を縦に並べた$6\times 4$行列を$V$とする．完全列
 \begin{equation}\label{seq01}
     0\longrightarrow M\xrightarrow{\ V\ }\Z^6\xrightarrow{\ Q\ }\Cl(X)\longrightarrow 0
 \end{equation}
-より$\Cl(X)\simeq\Z^2$で，このとき$Q$は
+より$\Cl(X)\cong\Z^2$で，このとき$Q$は
 \begin{equation}
     Q=\begin{pmatrix}
         -1 & 0 & 1 & -1 & 1 & 0 \\
@@ -119,9 +120,9 @@ $b\in\Z^6$に対して
 とする．これらはちょうど階数1の反射的加群と一対一に対応する．
 対応$\chi^m\mapsto x^{Vm-(0,0,p,0,0,q)}$によって
 \begin{equation}
-    M_{p,q}\simeq A_{(-p,-q)}
+    M_{p,q}\cong A_{(-p,-q)}
 \end{equation}
-が得られる．${\mathcal Hom}(\cO_X(D),\cO_X(D'))=\cO(D'-D)$より，$\Hom_R(M_s,M_t)\simeq M_{t-s}$である．
+が得られる．${\mathcal Hom}(\cO_X(D),\cO_X(D'))=\cO(D'-D)$より，$\Hom_R(M_s,M_t)\cong M_{t-s}$である．
 この同型で写像の合成は積に対応する．
 
 \begin{equation}
@@ -137,7 +138,7 @@ $b\in\Z^6$に対して
 \end{Prop}
 
 
-\section{クレパント解消の存在と一意性}
+\section{クレパント解消の存在と一意性}\label{crepant}
 $\sigma$の，4番目の座標が1の平面による断面として得られる3次元多面体を$P$とする．
 以下，$v_i$に対応する$P$の頂点を$i$で表す．
 
@@ -213,7 +214,7 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     と定める．$P$の境界を$K$，全ての頂点が$I(m)$に属するような$K$の単体からなる複体を$K_{I(m)}$とする．
     \cite[Corollary 2.2]{perling}より
     \begin{equation}
-        H^j_{\mm}(T_b)_m \simeq \widetilde H^{j-2}(K_{I(m)};\C), \qquad j=2,3
+        H^j_{\mm}(T_b)_m \cong \widetilde H^{j-2}(K_{I(m)};\C), \qquad j=2,3
     \end{equation}
     である．
     
@@ -312,7 +313,7 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 \end{equation}
 が成り立つ．$E_s$から$E_\chi$への$G$同変準同型は生成元$1$の像で定まるので，
 \begin{equation}
-    \Hom_{\mathcal A}(E_s,E_\chi) \cong(E_\chi)_s \cong A_{s-\chi} \cong \Hom_R(M_s,M_\chi)
+    \Hom_{\mathcal A}(E_s,E_\chi) \cong (E_\chi)_s \cong A_{s-\chi} \cong \Hom_R(M_s,M_\chi)
 \end{equation}
 である．よって，$P_\chi=\operatorname{Hom}_R(\mathcal M,M_\chi)$とおけば$\Lambda=\Lambda_S$，$P_\chi=\tilde P_\chi$となり，
 \begin{equation}
@@ -382,14 +383,99 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
     ここから，$\lambda=(1,0)$と$\lambda=(-1,0)$を$a$に関して帰納的に用いることによって，$a<0$および$a>1$についても$(a,b)\in F$を得ることができる．
 \end{proof}
 
+前節の結果と合わせて，$\Lambda$が分裂NCCRであることが示された．
 
 
+\section{部分tilting束による実現の不可能性}
 
+$\End_Y(E)\cong_R\Lambda$を満たすベクトル束$E$が本質的に1つしかなく，$E$は部分tiltingになり得ないことを示す．
 
+\ref{crepant}節で構成したクレパント解消を$f:Y\to X$とし，$Y$の扇を$\Sigma$とする．
+$f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のものと同じなので，$v_i$に対応する$Y$上の素因子も$D_i$と表すことにする．
+\begin{equation}
+    L_{p,q}=\mathcal O_Y(-pD_3-qD_6),\qquad\mathcal T=\bigoplus_{s\in S}L_s
+\end{equation}
+とおく．$\Gamma(Y,L_{p,q})=M_{p,q}$となる．よって，
+\begin{equation}
+    \operatorname{End}_Y(\mathcal T)=\bigoplus_{s,t\in S}\Gamma(Y,L_{t-s})=\bigoplus_{s,t\in S}M_{t-s}=\Lambda
+\end{equation}
+である．
 
+\begin{Prop}\label{nottilt}
+    $\mathcal T$は部分tilting束ではない．
+\end{Prop}
+\begin{proof}
+    $\Ext^2(\mathcal T,\mathcal T)$の直和因子$\Ext^2(L_{0,0},L_{0,3})\cong H^2(Y,L_{0,3})$が0でないことを確かめる．
+    $D=\sum_{i=1}^6 a_iD_i$と$m\in M$に対して
+    \begin{equation}
+        V_{D,m}=\bigcup_{\sigma\in\Sigma}\Conv(v_i\mid v_i\in\sigma,\:\langle m,v_i\rangle<-a_i)
+    \end{equation}
+    とするとき，\cite[Theorem 9.1.3]{CLS}より$\cO_Y(D)$のコホモロジーは
+    \begin{equation}
+        H^j(Y,\cO_Y(D))_m\cong \widetilde H^{j-1}(V_{D,m};\C)\cong \C
+    \end{equation}
+    と表せる．
+    $D$を$-3D_6$に，$m$を$u=(0,-1,-1,0)$にとると，$\langle m,v_i\rangle<-a_i$を満たす$i$は$i=4,5,6$である．
+    辺45,46,56はそれぞれ1245,1246,1256に含まれるが，三角形456を含む$\Sigma$の錐はないので，$V_{D,m}$は$S^1$に同相である．
+    よって，
+    \begin{equation}
+        H^2(Y,L_{0,3})_u\cong \widetilde H^{1}(S^1;\C)\cong \C
+    \end{equation}
+    を得る．
+\end{proof}
 
+\begin{Prop}\label{vbuniq}
+    $Y$上のベクトル束$E$が$R$代数の同型
+    \begin{equation}
+        \End_Y(E)\cong\Lambda
+    \end{equation}
+    を満たすならば，ある$Y$上の直線束$L$が存在して$E\cong L\otimes \mathcal T$と表せる．
+\end{Prop}
+\begin{proof}
+    $\Lambda$には各直和因子$M_s$への射影$e_s$がある．これを同型を通じて$\End_Y(E)$へ送った元を$e'_s$とする．
+    $E_s=e'_sE$とおくと$E=\bigoplus_{s\in S}E_s$なので，各$E_s$はベクトル束となる．
+    $f$は双有理なので，$\End_Y(E)$に$K=\operatorname{Frak}R$をテンソルするとサイズ$\rank E$の行列環になる．
+    $K$上の次元を$\Lambda\otimes_R K=\operatorname{Mat}_5(K)$と比較して，$(\rank E)^2=25$を得る．
+    よって$\rank E=5$であり，$e_s\ne0$より各$E_s$は直線束となるしかない．
+    
+    $L=E_{(0,0)}$とおき，$E'_s=E_s\otimes_R L^{-1}$とする．$E'_{(0,0)}=\cO_Y$より，
+    \begin{align}
+        \Gamma(Y,E'_s)&\cong\Hom_Y(E'_{(0,0)},E'_s)\\
+        &\cong \Hom_Y(E_{(0,0)},E_s)\\
+        &\cong e_sEe_{(0,0)}\\
+        &\cong \Hom_R(M_0,M_s)\\
+        &\cong M_s
+    \end{align}
+    である．よって余次元2以上の閉部分スキームを除いたアフィン開集合上で$E'_s$と$L_s$は一致し，したがって$E'_s\cong L_s$となる．
+    ゆえに，$E\cong L\otimes \mathcal T$が得られる．
+\end{proof}
 
+以上の2つの命題より，$\End_Y(E)\cong_R\Lambda$ならば$E$は部分tiltingでないことがわかった．
+さらに，自己準同型環が$\Lambda$と$R$上森田同値になるようなベクトル束まで広げても部分tilting束は得られないことを見る．
 
+\begin{Prop}
+    $E$を$Y$上のベクトル束とする．$\End_Y(E)$が$\Lambda$と$R$上森田同値なら，$E$は部分tilting束ではない．
+\end{Prop}
+\begin{proof}
+    $E$が部分tilting束であると仮定して矛盾を導く．
+
+    $C=\End_Y(E)$とおく．
+    $R$線形な圏同値$F:\operatorname{Mod}\Lambda\to\operatorname{Mod}C$をとり，$P=F(\Lambda)$とする．
+    $\Lambda$は$\operatorname{Mod}\Lambda$において有限生成かつ射影的な対象なので，$P$も$\operatorname{Mod}C$で有限生成かつ射影的である．
+    よって，ある自然数$n$が存在して$P$は$C^{\oplus n}$の直和因子となり，射影子$e\in\End_C(C^{\oplus n})$によって$P=eC^{\oplus n}$と表せる．
+    同型
+    \begin{equation}
+        \End_C(C^{\oplus n})\cong\operatorname{Mat}_n(C^{\oplus n})\cong\End_Y(E^{\oplus n})
+    \end{equation}
+    を通じて$e$を$\End_Y(E^{\oplus n}$の元とみなし，$F=eE^{\oplus n}$と定める．
+    $Ext^i(F,F)$は$Ext^i(E^{\oplus n},E^{\oplus n})=0$の直和因子なので，$F$は部分tiltingである．
+
+    一方，$F$はベクトル束$E^{\oplus n}$の直和因子なのでベクトル束であり，
+    \begin{equation}
+        \End_Y(F)\cong\End_C(P)\cong\End_\Lambda(\Lambda)\cong\Lambda
+    \end{equation}
+    であるから，Proposition \ref{nottilt}およびProposition \ref{vbuniq}より$F$は部分tiltingになり得ず，これは矛盾である．
+\end{proof}
 
 % \section{Picard数1の場合の分類（仮）}
 % \subsection{3つの小解消}
@@ -507,7 +593,6 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 %     \end{equation}
 %     であるが，$G$は$D(\Qcoh(\PP^{r-1}))$を生成するので$\pi^*F=0$．$\pi^*$は完全なので，$F=0$が従う．
 % \end{proof}
-
 
 % \section{Segre錐（仮）}
 % $\C$代数$R_0$を
@@ -645,7 +730,7 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 % \end{Prop}
 % \begin{proof}
 %     Iyama-Wemyss \cite[Theorem 6.10(2), Corollary 6.11]{IWmutation}より，$\Lambda_{\rm sym}$は$\End(C_{\rm sym})$と導来同値であり，NCCRを与える．
-%     よって$\End(M_{\rm sym})$はMCMなので，その直和因子$\Hom(R_0, M_{\rm sym})\simeq M_{\rm sym}$もMCMである．
+%     よって$\End(M_{\rm sym})$はMCMなので，その直和因子$\Hom(R_0, M_{\rm sym})\cong M_{\rm sym}$もMCMである．
 % \end{proof}
 
 % \begin{Prop}
@@ -753,6 +838,8 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 %     よって，$F_0$を含まない部分で$\Hom(W_s,W_t)$が非零になりうるのは$\Hom(\cO(2,1),\cO(0,-1))=\cO(-2,-2)$と$\Hom(\cO(1,2),\cO(-1,0))=\cO(-2,-2)$のみである．
 %     $L=\cO(a,b)$を直線束とする．$\mathcal Hom(F_0,L)=F_0^\vee\otimes L$については
 % \end{proof}
+
+% \section{bib}
 
 
 \begin{thebibliography}{99}
