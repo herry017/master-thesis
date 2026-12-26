@@ -66,7 +66,7 @@
     4次元アフィントーリックGorenstein特異点$X=\Spec R$と，階数1の反射的加群5つの直和として表せる$R$加群$\mathcal M$で，
     以下を満たすものが存在する：
     \begin{enumerate}
-        \item クレパント解消$\pi:Y\to X$がを$X$上の同型を除いて一意に存在する．
+        \item クレパント解消$\pi\colon Y\to X$がを$X$上の同型を除いて一意に存在する．
             この解消は射影的かつsmall（例外集合が余次元2以上）である．
         \item $\Lambda=\End_R(\mathcal M)$は分裂非可換クレパント解消である．
         \item いかなる$Y$上の部分傾束$E$に対しても，
@@ -142,7 +142,7 @@ $b\in\Z^6$に対して
 $\sigma$の，4番目の座標が1の平面による断面として得られる3次元多面体を$P$とする．
 
 \begin{Prop}\label{prop01}
-    $f:Z\to X$をクレパント解消とする．
+    $f\colon Z\to X$をクレパント解消とする．
     このとき$Z$はトーリック多様体で，$f$はトーリック射である．
 \end{Prop}
 \begin{proof}
@@ -209,7 +209,7 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
 \begin{Prop}
     $M_{p,q}$が極大Cohen--Macaulayであるための必要十分条件は
     \begin{equation}
-        |p|\le1,\qquad |p+q|\le3,\qquad |q-2p|\le3
+        \lvert p\rvert \le1,\qquad \lvert p+q\rvert \le3,\qquad \lvert q-2p\rvert \le3
     \end{equation}
     である．特に$\Lambda$は極大Cohen--Macaulayである．
 \end{Prop}
@@ -261,12 +261,12 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     が成り立つ．逆にこの3条件を満たす$z\in\Z^6$が存在すれば，
     $b-z\in \operatorname{Ker}Q=\operatorname{Im}V$より$I(m)=I$を満たす$m$が存在する．
     よって，$i\in I$のとき$\beta'_i=\beta_i$，$i\notin I$のとき$\beta'_i=-\beta_i$とおくと，これは
-    \begin{equation}\label{not極大Cohen--Macaulay}
+    \begin{equation}\label{notMCM}
         (p,q)\ \in\ \sum_{i\in I}\beta_i+\Z_{\ge0}\,\beta'_i
     \end{equation}
     と同値である．
 
-    $I=12$の場合，(\ref{not極大Cohen--Macaulay})の右辺第1項は$\beta_1+\beta_2=(-1,-3)$であり，
+    $I=12$の場合，(\ref{notMCM})の右辺第1項は$\beta_1+\beta_2=(-1,-3)$であり，
     $\beta'_i$はいずれも2つの座標の和が0以下なので，右辺に入る$(p,q)$について$p+q\leq-4$が成り立つ．
     他の各$I$についても同様の計算をして，以下の不等式を得る：
     \begin{table}[h]
@@ -300,13 +300,13 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
         \caption{各$I$によって極大Cohen--Macaulay性が破れるための必要条件}
     \end{table}
 
-    よって，$|p|\le1,\ |p+q|\le3,\ |q-2p|\le3$を満たす$(p,q)$に対して$M_{p,q}$は極大Cohen--Macaulayである．
+    よって，$\lvert p\rvert \le1,\ \lvert p+q\rvert \le3,\ \lvert q-2p\rvert \le3$を満たす$(p,q)$に対して$M_{p,q}$は極大Cohen--Macaulayである．
 
     逆に，この条件を満たさない$(p,q)$については$M_{p,q}$が極大Cohen--Macaulayでないことが確かめられる．
     実際，$p\geq2$なら$I=2356$について$\beta_2+\beta_3+\beta_5+\beta_6=(2,1)$に
     $\beta'_2=(0,-1),\:\beta'_3=(1,0),\:\beta'_6=(0,1)$の非負整数係数線型結合を加えて$(p,q)$を実現できる．
     同様に，$p\leq-2$なら$I=1246$によって実現され，
-    残る$|p|\leq1$の範囲では，$p+q\geq4$なら$I=3456$，$p+q\leq-4$なら$I=12$，$p-2q\geq4$なら$I=46$，$p-2q\leq-4$なら$I=1235$によって実現される．
+    残る$\lvert p\rvert \leq1$の範囲では，$p+q\geq4$なら$I=3456$，$p+q\leq-4$なら$I=12$，$p-2q\geq4$なら$I=46$，$p-2q\leq-4$なら$I=1235$によって実現される．
 \end{proof}
 
 
@@ -339,7 +339,7 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 \begin{proof}
     $F=\{\chi\mid\operatorname{pd}P_\chi<\infty\}$とおき，$F$が$\Z^2$全体に一致することを示す．
 
-    0でない線形形式$\lambda:\Z^2\to\Z$に対し，
+    0でない線形形式$\lambda\colon\Z^2\to\Z$に対し，
     \begin{equation}
         I_\lambda=\{i\in\{1,\dots,6\}\mid \lambda(\beta_i)<0\}
     \end{equation}
@@ -402,7 +402,7 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 
 $\End_Y(E)\cong_R\Lambda$を満たすベクトル束$E$が本質的に1つしかなく，$E$は部分傾束になり得ないことを示す．
 
-\ref{crepant}節で構成したクレパント解消を$f:Y\to X$とし，$Y$の扇を$\Sigma$とする．
+\ref{crepant}節で構成したクレパント解消を$f\colon Y\to X$とし，$Y$の扇を$\Sigma$とする．
 $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のものと同じなので，$v_i$に対応する$Y$上の素因子も$D_i$と表すことにする．
 \begin{equation}
     L_{p,q}=\mathcal O_Y(-pD_3-qD_6),\qquad\mathcal T=\bigoplus_{s\in S}L_s
@@ -472,7 +472,7 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     $E$が部分傾束であると仮定して矛盾を導く．
 
     $C=\End_Y(E)$とおく．
-    $R$線形な圏同値$F:\operatorname{Mod}\Lambda\to\operatorname{Mod}C$をとり，$P=F(\Lambda)$とする．
+    $R$線形な圏同値$F\colon\operatorname{Mod}\Lambda\to\operatorname{Mod}C$をとり，$P=F(\Lambda)$とする．
     $\Lambda$は$\operatorname{Mod}\Lambda$において有限生成かつ射影的な対象なので，$P$も$\operatorname{Mod}C$で有限生成かつ射影的である．
     よって，ある自然数$n$が存在して$P$は$C^{\oplus n}$の直和因子となり，射影子$e\in\End_C(C^{\oplus n})$によって$P=eC^{\oplus n}$と表せる．
     同型
@@ -550,7 +550,7 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
 % \end{proof}
 
 % \begin{Prop}\label{prop2}
-%     $\pi:Y\to B$を滑らかな射影多様体$B$上のベクトル束とし，$E=\bigoplus_iL_i$が$D(\Qcoh(B))$のコンパクト生成元であるとする．
+%     $\pi\colon Y\to B$を滑らかな射影多様体$B$上のベクトル束とし，$E=\bigoplus_iL_i$が$D(\Qcoh(B))$のコンパクト生成元であるとする．
 %     このとき$\pi^*E$は$D(\Qcoh(Y))$のコンパクト生成元であり，
 %     \begin{equation}\label{eq1}
 %         \Ext_Y^q(\pi^*L_i,\pi^*L_j)=\bigoplus_{m\geq0}H^q(B,L_i^{-1}L_j\otimes\Sym^m Y^\vee)
@@ -681,7 +681,7 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
 % そこで，$(f_{ab})_*V_{ab}=C_{\rm sym}$となる$V_{ab}$を考える．
 
 % \begin{Lem}
-%     $E$をNoetherスキーム$B$上の局所自由層，$\pi:\Tot_BE\to B$とする．$B$上の準連接層$\mathcal{F}$に対して自然な同型
+%     $E$をNoetherスキーム$B$上の局所自由層，$\pi\colon\Tot_BE\to B$とする．$B$上の準連接層$\mathcal{F}$に対して自然な同型
 %     \begin{equation}\label{eq3}
 %         H^q(\Tot_BE,\pi^*\mathcal{F})\cong\bigoplus_{n\geq0}H^q(B,\mathcal{F}\otimes\Sym^nE^\vee)
 %     \end{equation}
