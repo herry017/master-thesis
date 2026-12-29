@@ -45,28 +45,48 @@
 
 \maketitle
 
-\section{設定と主定理}
+\section{序論}
 
+基礎体を$\C$とする．非可換クレパント解消（noncommutative crepant resolution）とは，クレパント解消の代数的な対応物である．
+次の定義は\cite{vdb04,wemyss}に基づく．
 \begin{Def}
     $R$を正規Gorenstein整域とする．
     有限生成反射的$R$加群$\mathcal M\ne0$の自己準同型環$\Lambda=\End_R(\mathcal M)$が，
     $R$上極大Cohen--Macaulayかつ大域次元が有限であるとき，
-    $\Lambda$は$R$の\textbf{非可換クレパント解消}（\textbf{noncommutative crepant resolution}）であるという．
+    $\Lambda$は$R$の\textbf{非可換クレパント解消}であるという．
     また，$\mathcal M$が階数1の反射的加群の直和として書ける場合は\textbf{分裂非可換クレパント解消}（\textbf{splitting noncommutative crepant resolution}）という．
 \end{Def}
-以下，基礎体は$\C$とする．
+実際，Gorenstein多様体の射影的双有理射$Y\to \Spec R$および$Y$に導来同値な環$\Lambda$に対して，
+$Y$がクレパント解消であることと$\Lambda$が非可換クレパント解消であることは同値である\cite[Corollary 4.15]{IW}．
+
+3次元かつトーリックの場合はBroomheadによる以下の定理が知られている．
+\begin{Thm}\cite[Theorem 8.6]{Broomhead}
+    3次元アフィントーリックGorenstein特異点は分裂非可換クレパント解消を持つ．
+\end{Thm}
+一方，4次元では分裂非可換クレパント解消を持たないアフィントーリックGorenstein特異点が存在する\cite[$\S$10.1]{svdb}．
+また，一般の次元でアフィントーリックGorenstein特異点に（分裂に限らない）非可換クレパント解消が存在することが予想されているが，
+これは未解決である\cite[Conjecture 3.7]{Broomhead}．
+
+しかし，クレパント解消上の傾束（tilting bundle）があれば非可換クレパント解消を構成することができる．
 \begin{Def}
     代数多様体$Y$上のベクトル束$E$は，全ての$i>0$に対して$\Ext_Y^i(E,E)=0$となるとき\textbf{部分傾束}（\textbf{partial tilting bundle}）であるという．
-    さらに$\thick(E)=\Perf(Y)$となるとき$E$を\textbf{傾束}（\textbf{tilting bundle}）という．
+    さらに$\thick(E)=\Perf(Y)$となるとき$E$を\textbf{傾束}という．
 \end{Def}
+$Y\to\Spec R$をGorenstein多様体の射影的クレパント解消，$T$を$Y$上の傾束とすると，\cite[Theorem 4.9]{wemyss}より$Y$と$\End_Y(T)$は導来同値であるため，
+$\End_Y(T)$が$R$の非可換クレパント解消を与える．
 
+この逆の問題について，Van den Bergh\cite{vdb04}，Ishii--Ueda\cite{IU}，Bocklandt\cite{Bocklandt}による結果をまとめた形で次が知られている．
+\begin{Thm}\cite[Theorem C.1]{svdb}
+    $Y\to\Spec R$を3次元アフィントーリックGorenstein特異点の射影的クレパント解消とする．
+    このとき，$R$の任意の非可換クレパント解消$\Lambda$に対して，直線束の直和として表せる$Y$上の傾束$E$で，$\End_Y(E)\cong \Lambda$となるものが存在する．
+\end{Thm}
 
-
+本論文の主結果は，この主張が4次元では成り立たないことを示す次の定理である．
 \begin{Thm}\label{mainthm}
     4次元アフィントーリックGorenstein特異点$X=\Spec R$と，階数1の反射的加群5つの直和として表せる$R$加群$\mathcal M$で，
     以下を満たすものが存在する：
     \begin{enumerate}
-        \item クレパント解消$\pi\colon Y\to X$がを$X$上の同型を除いて一意に存在する．
+        \item クレパント解消$f\colon Y\to X$が$X$上の同型を除いて一意に存在する．
             この解消は射影的かつsmall（例外集合が余次元2以上）である．
         \item $\Lambda=\End_R(\mathcal M)$は分裂非可換クレパント解消である．
         \item いかなる$Y$上の部分傾束$E$に対しても，
@@ -856,29 +876,45 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
 
 \begin{thebibliography}{99}
 
+    \bibitem{Broomhead}
+    N. Broomhead,
+    \emph{Dimer models and Calabi--Yau algebras},
+    Mem. Amer. Math. Soc. \textbf{215} (2012), no. 1011;
+    arXiv:0901.4662v2.
+
+    \bibitem{Bocklandt}
+    R. Bocklandt, 
+    \emph{Generating toric noncommutative crepant resolutions},
+    J. Algebra \textbf{364} (2012), 119--147.
+
+    \bibitem{Buchweitz}
+    R.-O. Buchweitz,
+    \emph{Maximal Cohen--Macaulay modules and Tate cohomology over Gorenstein rings},
+    1986年の原稿; 刊行版は \emph{Mathematical Surveys and Monographs},
+    vol.~262, American Mathematical Society, 2021.
+
     \bibitem{CLS}
     D. A. Cox, J. B. Little and H. K. Schenck,
     \emph{Toric Varieties},
     Graduate Studies in Mathematics 124,
     American Mathematical Society, 2011.
 
+    \bibitem{IU}
+    A. Ishii and K. Ueda,
+    \emph{Dimer models and crepant resolutions},
+    Hokkaido Math. J. \textbf{45} (2016), no. 1, 1--42.
+
     \bibitem{IW}
-    O.~Iyama and M.~Wemyss,
-    Singular derived categories of $\Q$-factorial terminalizations and maximal modification algebras,
-    \emph{Adv. Math.} \textbf{261} (2014), 85--121;
+    O. Iyama and M. Wemyss,
+    \emph{Singular derived categories of $\Q$-factorial terminalizations and maximal modification algebras},
+    Adv. Math. \textbf{261} (2014), 85--121;
     arXiv:1108.4518v3.
 
     \bibitem{IWmutation}
-    O.~Iyama and M.~Wemyss,
-    Maximal modifications and Auslander--Reiten duality for non-isolated singularities,
-    \emph{Invent. Math.} \textbf{197} (2014), 521--586;
+    O. Iyama and M. Wemyss,
+    \emph{Maximal modifications and Auslander--Reiten duality for non-isolated singularities},
+    Invent. Math. \textbf{197} (2014), 521--586;
     arXiv:1007.1296v4.
-
-    \bibitem{Buchweitz}
-    R.-O.~Buchweitz,
-    Maximal Cohen--Macaulay modules and Tate cohomology over Gorenstein rings,
-    1986年の原稿; 刊行版は \emph{Mathematical Surveys and Monographs},
-    vol.~262, American Mathematical Society, 2021.
 
     \bibitem{perling}
     M. Perling,
@@ -894,6 +930,17 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     Invent. Math. \textbf{210} (2017), 3--67.
     \url{https://doi.org/10.1007/s00222-017-0723-7};
     \url{https://arxiv.org/abs/1502.05240v3}.
+
+    \bibitem{vdb04}
+    M. Van den Bergh,
+    \emph{Non-commutative crepant resolutions},
+    in \emph{The Legacy of Niels Henrik Abel}, Springer, Berlin, 2004, 749--770.
+    \url{https://arxiv.org/abs/math/0211064}.
+
+    \bibitem{wemyss}
+    M. Wemyss,
+    \emph{Lectures on noncommutative resolutions},
+    arXiv:1210.2564.
 
 \end{thebibliography}
 
