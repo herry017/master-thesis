@@ -6,6 +6,7 @@
 \DeclareMathOperator{\Cl}{Cl}
 \DeclareMathOperator{\Cone}{Cone}
 \DeclareMathOperator{\Conv}{Conv}
+\DeclareMathOperator{\ddiv}{div}
 \DeclareMathOperator{\Div}{Div}
 \DeclareMathOperator{\End}{End}
 \DeclareMathOperator{\Ext}{Ext}
@@ -65,7 +66,7 @@ $Y$がクレパント解消であることと$\Lambda$が非可換クレパン�
 \end{Thm}
 一方，4次元では分裂非可換クレパント解消を持たないアフィントーリックGorenstein特異点が存在する\cite[$\S$10.1]{svdb}．
 また，一般の次元でアフィントーリックGorenstein特異点に（分裂に限らない）非可換クレパント解消が存在することが予想されているが，
-これは未解決である\cite[Conjecture 3.7]{Broomhead}．
+これは未解決である\cite[Conjecture 3.7]{vdbsurvey}．
 
 しかし，クレパント解消上の傾束（tilting bundle）があれば非可換クレパント解消を構成することができる．
 \begin{Def}
@@ -76,9 +77,9 @@ $Y\to\Spec R$をGorenstein多様体の射影的クレパント解消，$T$を$Y$
 $\End_Y(T)$が$R$の非可換クレパント解消を与える．
 
 この逆の問題について，Van den Bergh\cite{vdb04}，Ishii--Ueda\cite{IU}，Bocklandt\cite{Bocklandt}による結果をまとめた形で次が知られている．
-\begin{Thm}\cite[Theorem C.1]{svdb}
+\begin{Thm}\cite[Theorem C.1]{svdb3}
     $Y\to\Spec R$を3次元アフィントーリックGorenstein特異点の射影的クレパント解消とする．
-    このとき，$R$の任意の非可換クレパント解消$\Lambda$に対して，直線束の直和として表せる$Y$上の傾束$E$で，$\End_Y(E)\cong \Lambda$となるものが存在する．
+    このとき，$R$の任意の分裂非可換クレパント解消$\Lambda$に対して，直線束の直和として表せる$Y$上の傾束$E$で，$\End_Y(E)\cong \Lambda$となるものが存在する．
 \end{Thm}
 
 本論文の主結果は，この主張が4次元では成り立たないことを示す次の定理である．
@@ -127,24 +128,24 @@ $v_i$を縦に並べた$6\times 4$行列を$V$とする．完全列
         -2 & -1 & 0 & 1 & 1 & 1 \\
     \end{pmatrix}
 \end{equation}
-と取れる．よって多項式環$A=\C[x_1,x_2,x_3,x_4,x_5,x_6]$の各変数に次数
+ととれる．よって多項式環$A=\C[x_1,x_2,x_3,x_4,x_5,x_6]$の各変数に次数
 \begin{equation}
     \begin{split}
         \beta_1&=(-1,-2),\quad\beta_2=(0,-1),\quad\beta_3=(1,0),\\
         \beta_4&=(-1,1),\quad\beta_5=(1,1),\quad\beta_6=(0,1)
     \end{split}
 \end{equation}
-を入れると，(\ref{seq01})より$A_0＝R$となる．
+を入れると，(\ref{seq01})より$A_0=R$となる．
 $b\in\Z^6$に対して
 \begin{align}
     T_b &= \Gamma\left(X,\cO_X\left(-\sum_{i=1}^6 b_iD_i\right)\right)\\
         &= \bigoplus_{\langle m,v_i\rangle\ge b_i}\C\chi^m
 \end{align}
-と定める．さらに
+と定める．最後の等式は\cite[Proposition 4.3.2]{CLS}による．さらに
 \begin{equation}
     M_{p,q}=T_{(0,0,p,0,0,q)}
 \end{equation}
-とする．これらはちょうど階数1の反射的加群と一対一に対応する．
+とする．これらはちょうど階数1の反射的加群の同型類と一対一に対応する．
 対応$\chi^m\mapsto x^{Vm-(0,0,p,0,0,q)}$によって
 \begin{equation}
     M_{p,q}\cong A_{(-p,-q)}
@@ -159,23 +160,110 @@ $b\in\Z^6$に対して
 
 
 \section{クレパント解消のトーリック性}
-$\sigma$の，4番目の座標が1の平面による断面として得られる3次元多面体を$P$とする．
+$\sigma$の，第4座標が1の平面による断面として得られる3次元多面体を$P$とする．
 
-\begin{Prop}\label{prop01}
-    $f\colon Z\to X$をクレパント解消とする．
-    このとき$Z$はトーリック多様体で，$f$はトーリック射である．
+\begin{Lem}\label{latp}
+    $P$は頂点以外の格子点を含まない．
+\end{Lem}
+\begin{proof}
+    $P$の頂点の第1座標は0または1である．
+
+    第1座標が0の部分は$(0,0,0),\:(0,1,-1),\:(0,1,0),\:(0,0,1)$を頂点に持つ平行四辺形，
+    第1座標が1の部分は$(1,0,0),\:(1,-1,-1)$を端点とする線分であり，いずれも頂点以外の格子点を含まない．
+    よって$P$も頂点以外の格子点を含まない．
+\end{proof}
+
+$f\colon Z\to X$を$X$のクレパント解消とする．$f$は双有理なので，$X$のトーラスを$T$とすると有理写像
+\begin{equation}
+    \varphi\colon T\times Z\dasharrow Z,\qquad \varphi(t,z)=f^{-1}(t\cdot f(z))
+\end{equation}
+が定まる．これが射となることを示す．
+
+\begin{Lem}
+    $f$はsmallである．
+\end{Lem}
+\begin{proof}
+    Lemma \ref{latp}より，$\Conv(0,v_1,\dots,v_6)$も頂点以外の格子点を持たない．
+    よって，\cite[Proposition 11.4.12]{CLS}より$X$は端末特異点を持つ．
+    すなわち，$f$の全ての例外素因子の食い違い係数は正である．
+    一方，クレパント性より$f$に例外素因子があればその食い違い係数は0となる必要があるので，$f$は例外素因子を持たない．
+\end{proof}
+
+\begin{Lem}\label{lem01}
+    $\{1\}\times Z$を含む開集合$O\subset T\times Z$で，$\varphi\vert_O$が射となるものが存在する．
+\end{Lem}
+\begin{proof}
+    $Z$のアフィン開被覆$\{W_i\}_i$をとり，各$W_i$に対して$\{1\}\times W_i$を含む開集合上で$\varphi$が射になることを示せば，
+    分離性よりこれらは貼り合って所望の結果が得られる．
+
+    $W$を$Z$のアフィン開集合とする．$F=Z\setminus W$は余次元2以上の既約成分を持たないので被約な因子と見なすことができる．
+    任意の因子はトーラス不変な因子と線形同値なので，あるトーラス不変な因子$D=\sum_{i=1}^6a_iD_i$と有理関数$s$によって$f_*F=D+\ddiv(s)$と表せる．
+    $D$の固有変換を$D_Z$とすると，$f$はsmallなので$Z$に引き戻した式$F=D_Z+\ddiv(s)$が成り立つ．
+
+    $n\ge0$に対して
+    \begin{equation}\label{eq01}
+        \Gamma(Z,\cO_Z(nD_Z))=\Gamma(X,\cO_X(nD))
+        =\bigoplus_{\langle m,v_i\rangle\ge -na_i}\C\chi^m
+    \end{equation}
+    が成り立つ．これを$\Gamma_n$とおく．$F\ge0$なので$s\in\Gamma_1$である．
+    $g\in\cO(W)$をとると，$g$の極は全て$F$上にあるので，十分大きい$n$に対して
+    \begin{equation}
+        \ddiv(gs^n)+nD_Z=\ddiv(g)+nF\ge0
+    \end{equation}
+    となり，$gs^n\in\Gamma_n$である．この議論は逆も成り立つので，
+    \begin{equation}\label{eq02}
+        \cO(W)=\{h/s^n\mid n\ge0,\:h\in\Gamma_n\}
+    \end{equation}
+    が成り立つ．
+    
+    $h=\sum_mc_m\chi^m\in\Gamma_n$に対して
+    \begin{equation}
+        \widetilde{h}(t,z)=\sum_{m\in M}c_m\chi^m(t)\chi^m(z)
+    \end{equation}
+    と定める．(\ref{eq01})より$h$の表示に現れる$\chi^m$は$\Gamma_n$に属するので，
+    (\ref{eq02})より$\chi^m/s^n\in\cO(W)$であり，
+    \begin{equation}
+        \frac{\widetilde{h}(t,z)}{s(z)^n}=\sum_{m\in M}c_m\chi^m(t)\cdot\frac{\chi^m}{s^n}(z)
+    \end{equation}
+    は$T\times W$上の正則関数である．よって
+    \begin{equation}
+        O_W=\left\{(t,z)\in T\times W\Bigm\vert\frac{\widetilde{s}}{s}(t,z)\ne0\right\}
+    \end{equation}
+    は開集合である．また，$\widetilde{s}/{s}$は$t=1$で恒等的に$1$となるので，$O_W$は$\{1\}\times W$を含む．
+    
+    アフィン開集合$W$上の正則関数$h/s^n$を$\varphi$で引き戻した
+    \begin{equation}
+        \frac{\widetilde{h}}{\widetilde{s}^n}=\frac{\widetilde{h}/s^n}{(\widetilde{s}/s)^n}
+    \end{equation}
+    は$O_W$上で正則である．よって，$\varphi$は$O_W$上で正則である．
+\end{proof}
+
+\begin{Prop}\label{restoric}
+    $T$の$X$への作用は$Z$への作用に一意に持ち上がる．特に$Z$はトーリック多様体で，$f$はトーリック射である．
 \end{Prop}
 \begin{proof}
-    $P$の頂点の最初の座標はいずれも0か1であり，$P$が頂点以外の格子点を含まないことは容易にわかる．
-    よって，\cite[Proposition11.4.12]{CLS}より$X$は端末特異点を持つので，クレパント解消$f$は例外素因子を持たない．
+    Lemma \ref{lem01}の$O$をとり，$(T\times Z)\setminus O$の$\mathrm{id}\times f$による像を$B\subset T\times X$とする．
+    $f$は固有射なので$B$は閉集合である．また，$\{1\}\times Z\subset O$なので$B\cap \{1\}\times X=\emptyset$である．
 
+    $(t_0,z_0)$を任意にとる．$T$の開集合
+    \begin{equation}
+        \{t\mid(t,x_0)\not\in B\},\quad \{t\mid(t_0t^{-1},tx_0)\not\in B\}
+    \end{equation}
+    はそれぞれ$1,\:t_0$を含むため空でなく，$T$が既約であることから両方に入る元$u$をとることができる．
+    $z_0\in f^{-1}(x_0)$をとれば，$u$のとり方から$(u,z_0),\:(t_0u^{-1},uz_0)\in O$なので，
+    $\varphi(t,z)$を合成関数$\varphi(tu^{-1},\varphi(u,z))$と見ると$(t_0,z_0)$の近傍で正則である．
+    $(t_0,z_0)$のとり方は任意だったので，$\varphi$は射となる．
+    これが作用の公理を満たすこと，$T$の作用と両立すること，持ち上げが一意であることは，稠密開集合上で成り立つので分離性より従う．
+
+    $f$は$T$のある開集合$V$上で同型なので，任意の$t\in T$に対して$tV$上で同型となる．
+    したがって$f^{-1}(T)$は$T$と同型であり，$Z$は$T$を稠密開集合として含む正規多様体であり，$T$自身への作用は$Z$に延長される．
 \end{proof}
 
 
 \section{クレパント解消の存在と一意性}\label{crepant}
 以下，$v_i$に対応する$P$の頂点を$i$で表す．
 
-\begin{Prop}
+\begin{Prop}\label{prop01}
     $X$のクレパント解消は$X$上の同型を除いて一意であり，それは
     \begin{equation}
         1245,\:1246,\:1256,\:1346,\:2346
@@ -184,10 +272,10 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     このクレパント解消は射影的かつsmallである．
 \end{Prop}
 \begin{proof}
-    Proposition \ref{prop01}より，解消は扇の分割によって与えられる．
+    Proposition \ref{restoric}より，解消は扇の分割によって与えられる．
     クレパントであることは面として現れる全ての1次元錐が高さ1であることと同値なので，
     $P$を格子点を頂点とする原始四面体に分割すればよい．
-    $P$が頂点以外の格子点を含まないので，分割によって新たな1次元錐が増えることはなく，解消はsmallである．
+    Lemma \ref{latp}より分割によって新たな1次元錐が増えることはなく，解消はsmallである．
     $P$の正規化体積は5なので，5つの四面体への分割を考える．
 
     $P$の頂点を4つ選んでできる原始四面体は以下の11個である：
@@ -216,17 +304,25 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     より，12と356，12と456，235と46を含む四面体同士は同時に現れないことがわかる．
 
     以上の条件を満たす四面体の選び方は，$C, D, E, F, J$のみである．
-
-    $D=-2D_3-D_6$はこの分割で得られるクレパント解消上の豊富な因子である．
-    実際，support function $\varphi_D$の強凸性が確認できるので\cite[Theorem 6.1.14]{CLS}よりこのことが従う．
+    この5つの四面体が$P$の分割を与え，さらにこの分割で得られるクレパント解消上で$D=2D_3+D_6$が豊富な因子となる．
+    実際，$a=(0,0,2,0,0,1)$とし，
+    \begin{equation}
+        \begin{array}{lll}
+            m_C=(0,0,0,0),&m_D=(0,0,1,0),&m_E=(0,1,0,0)\\
+            m_F=(1,0,2,0),&m_J=(-1,-1,2,1)\\
+        \end{array}
+    \end{equation}
+    とおけば，四面体$Q=C, D, E, F, J$に対して，
+    $Q$の頂点である$i$では$\langle m_Q,v_i\rangle=-a_i$，$Q$の頂点でない$i$では$\langle m_Q,v_i\rangle>-a_i$が成り立つ．
     ゆえに，このクレパント解消は射影的である．
 \end{proof}
 
 
 \section{\texorpdfstring{$\Lambda$}{Lambda}の極大Cohen--Macaulay性}
 この節では$\Lambda$が極大Cohen--Macaulayであることを示す．
+$\sigma$に対応するトーラス不変な$R$の極大イデアルを$\mm$とする．
 
-\begin{Prop}
+\begin{Prop}\label{prop02}
     $M_{p,q}$が極大Cohen--Macaulayであるための必要十分条件は
     \begin{equation}
         \lvert p\rvert \le1,\qquad \lvert p+q\rvert \le3,\qquad \lvert q-2p\rvert \le3
@@ -234,9 +330,8 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     である．特に$\Lambda$は極大Cohen--Macaulayである．
 \end{Prop}
 \begin{proof}
-    $R$の無縁イデアルを$\mm$とする．
     局所コホモロジーは次数ごとに分解し，その台は閉集合なので，極大Cohen--Macaulayでない点の集合は閉集合かつトーラス不変である．よって空でなければトーラス固定点$\mm$を含む．
-    したがって，$M_{p,q}$が極大Cohen--Macaulayであることを確かめるには$\mm$における局所コホモロジー$H^j_{\mm}(M_{p,q})$が$j=0,1,2,3$に対して成り立つことと同値である．
+    したがって，$M_{p,q}$が極大Cohen--Macaulayであることを確かめるには$\mm$における局所コホモロジー$H^j_{\mm}(M_{p,q})=0$が$j=0,1,2,3$に対して成り立つことと同値である．
     反射性より$j=0,1$では成り立つので，$j=2,3$について確認すれば良い．
 
     $b=(0,0,p,0,0,q),\ m\in M$に対し，
@@ -257,13 +352,13 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     と表せる．ここで，$[ijkl]$は頂点$\{i,j,k,l\}$の全ての部分集合を面として持つ単体を表す．
 
     $\Delta_I=(S^0_{12})_I\ast(S^0_{35})_I\ast(S^0_{46})_I$なので，
-    $(S^0_{12})_I,\:(S^0_{35})_I,\:(S^0_{46})_I$のいずれかが1点ならその点を頂点をとする錐になり，可縮である．
+    $(S^0_{12})_I,\:(S^0_{35})_I,\:(S^0_{46})_I$のいずれかが1点ならその点を頂点とする錐になり，可縮である．
     そうでない場合，$S^0$の$k$個のjoinは$S^{k-1}$なので，
     \begin{align}
         \widetilde H^0(\Delta_{I(m)};\C)\ne0\ &\Longleftrightarrow\ I=12, 35, 46,\\
         \widetilde H^1(\Delta_{I(m)};\C)\ne0\ &\Longleftrightarrow\ I=1235, 1246, 3456.
     \end{align}
-    $K$は$\Delta$に辺$35$と面$135,145$を加えたものであり，$K_{I(m)}$と$\Delta_{I(m)}$がホモトピー同値でないのは$[1345]_{I(m)}=[35]$のときのみである．
+    $K$は$\Delta$に辺$35$と面$135,345$，単体$1345$を加えたものであり，$K_{I(m)}$と$\Delta_{I(m)}$がホモトピー同値でないのは$[1345]_{I(m)}=[35]$のときのみである．
     そのような$I$は$35,235,356,2356$の4通りであるが，このうち$I=35$では可縮となり，それ以外では1次のコホモロジーが現れる．
     以上より，
     \begin{align}
@@ -282,7 +377,7 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     $b-z\in \operatorname{Ker}Q=\operatorname{Im}V$より$I(m)=I$を満たす$m$が存在する．
     よって，$i\in I$のとき$\beta'_i=\beta_i$，$i\notin I$のとき$\beta'_i=-\beta_i$とおくと，これは
     \begin{equation}\label{notMCM}
-        (p,q)\ \in\ \sum_{i\in I}\beta_i+\Z_{\ge0}\,\beta'_i
+        (p,q)\ \in\ \sum_{i\in I}\beta_i+\sum_{i=1}^6\Z_{\ge0}\,\beta'_i
     \end{equation}
     と同値である．
 
@@ -326,7 +421,7 @@ $\sigma$の，4番目の座標が1の平面による断面として得られる3
     実際，$p\geq2$なら$I=2356$について$\beta_2+\beta_3+\beta_5+\beta_6=(2,1)$に
     $\beta'_2=(0,-1),\:\beta'_3=(1,0),\:\beta'_6=(0,1)$の非負整数係数線型結合を加えて$(p,q)$を実現できる．
     同様に，$p\leq-2$なら$I=1246$によって実現され，
-    残る$\lvert p\rvert \leq1$の範囲では，$p+q\geq4$なら$I=3456$，$p+q\leq-4$なら$I=12$，$p-2q\geq4$なら$I=46$，$p-2q\leq-4$なら$I=1235$によって実現される．
+    残る$\lvert p\rvert \leq1$の範囲では，$p+q\geq4$なら$I=3456$，$p+q\leq-4$なら$I=12$，$q-2p\geq4$なら$I=46$，$q-2p\leq-4$なら$I=1235$によって実現される．
 \end{proof}
 
 
@@ -341,7 +436,7 @@ $G=(\C^*)^2$とし，$G$同変$A$加群の圏を$\mathcal A$とする．
 \cite[Lemma 11.1.1]{svdb}より，
 $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\chi)$に対して
 \begin{equation}\label{svpdCond}
-    \mathrm{gl.dim}\,\Lambda_S<\infty\ \Longleftrightarrow\ \forall\chi\in\Z,\ \pd_{\Lambda_S} \tilde P_\chi<\infty
+    \mathrm{gl.dim}\,\Lambda_S<\infty\ \Longleftrightarrow\ \forall\chi\in\Z^2,\ \pd_{\Lambda_S} \tilde P_\chi<\infty
 \end{equation}
 が成り立つ．$E_s$から$E_\chi$への$G$同変準同型は生成元$1$の像で定まるので，
 \begin{equation}
@@ -349,11 +444,11 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 \end{equation}
 である．よって，$P_\chi=\operatorname{Hom}_R(\mathcal M,M_\chi)$とおけば$\Lambda=\Lambda_S$，$P_\chi=\tilde P_\chi$となり，
 \begin{equation}
-    \mathrm{gl.dim}\,\Lambda<\infty\ \Longleftrightarrow\ \forall\chi\in\Z,\ \pd_\Lambda P_\chi<\infty
+    \mathrm{gl.dim}\,\Lambda<\infty\ \Longleftrightarrow\ \forall\chi\in\Z^2,\ \pd_\Lambda P_\chi<\infty
 \end{equation}
 が従う．以下，$\pd_\Lambda P_\chi<\infty$を示すことで大域次元の有限性を確かめる．
 
-\begin{Prop}
+\begin{Prop}\label{prop03}
     任意の$\chi\in\Z^2$に対して，$\pd_\Lambda P_\chi<\infty$が成り立つ．
 \end{Prop}
 \begin{proof}
@@ -361,11 +456,11 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
 
     0でない線形形式$\lambda\colon\Z^2\to\Z$に対し，
     \begin{equation}
-        I_\lambda=\{i\in\{1,\dots,6\}\mid \lambda(\beta_i)<0\}
+        I_\lambda=\{i\in\{1,\dots,6\}\mid \lambda(\beta_i)>0\}
     \end{equation}
     とおく．$I_\lambda$の元が$i,\:j$のちょうど2つとなる場合を考える．
     \begin{equation}
-        \lambda(\chi)<\min_{s\in S}\lambda(\beta_s)
+        \lambda(\chi)<\min_{s\in S}\lambda(s)
     \end{equation}
     を満たす$\chi$をとると$\lambda(s-\chi)>0$なので，$A_{s-\chi}$の単項式は$x_i$か$x_j$を必ず含む．
     $x_i$と$x_j$は互いに素なので，$u=\beta_i,\: v=\beta_j$として完全列
@@ -398,20 +493,20 @@ $\Lambda_S=\Hom_{\mathcal A}(E_S,E_S), \tilde P_\chi=\Hom_{\mathcal A}(E_S,E_\ch
     さらに$\lambda=(-1,1)$を用いて$(0,1),(0,2),(1,1)\in F$から$(1,0)\in F$を得る．
     これで $0\le a\le1,\:0\le b\le3$について$(a,b)\in F$が示された．
 
-    次に，ここから$\{0,1\}\times\Z_{>3}\in F$を$b>3$に関する帰納法で示す．
-    そのために，$\{0,1\}\times\{b-3,b-2,b-1\}\in F$を仮定して$(0,b),(1,b)\in F$を示せばよい．
+    次に，ここから$\{0,1\}\times\Z_{>3}\subset F$を$b>3$に関する帰納法で示す．
+    そのために，$\{0,1\}\times\{b-3,b-2,b-1\}\subset F$を仮定して$(0,b),(1,b)\in F$を示せばよい．
     まず，$\lambda=(1,0)$を用いて$(0,b-3),(0,b-2),(1,b-2)\in F$から$(-1,b-3)\in F$を，
     $(0,b-2),(0,b-1),(1,b-1)\in F$から$(-1,b-2)\in F$を得る．
     これにより，$\lambda=(0,-1)$を用いて$(-1,b-3),(-1,b-2),(0,b-1)\in F$から$(0,b)\in F$が，
     $(0,b-3),(0,b-2),(1,b-1)\in F$から$(1,b)\in F$が得られる．
 
-    $b<0$に対しても，$\{0,1\}\times\{b+1,b+2,b+3\}\in F$を仮定して$(0,b),(1,b)\in F$を示すことによって$\{0,1\}\times\Z_{<0}\in F$を示す．
+    $b<0$に対しても，$\{0,1\}\times\{b+1,b+2,b+3\}\subset F$を仮定して$(0,b),(1,b)\in F$を示すことによって$\{0,1\}\times\Z_{<0}\subset F$を示す．
     $\lambda=(1,0)$を用いて$(0,b+2),(0,b+3),(1,b+3)\in F$から$(-1,b+2)\in F$を，
     $(0,b+1),(0,b+2),(1,b+2)\in F$から$(-1,b+1)\in F$を得る．
     よって，$\lambda=(-1,1)$を用いて$(-1,b+1),(-1,b+2),(0,b+1)\in F$から$(0,b)\in F$が，
     $(0,b+1),(0,b+2),(1,b+1)\in F$から$(1,b)\in F$が得られる．
 
-    以上より$\{0,1\}\times\Z\in F$であることが示された．
+    以上より$\{0,1\}\times\Z\subset F$であることが示された．
     ここから，$\lambda=(1,0)$と$\lambda=(-1,0)$を$a$に関して帰納的に用いることによって，$a<0$および$a>1$についても$(a,b)\in F$を得ることができる．
 \end{proof}
 
@@ -444,7 +539,7 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     \end{equation}
     とするとき，\cite[Theorem 9.1.3]{CLS}より$\cO_Y(D)$のコホモロジーは
     \begin{equation}
-        H^j(Y,\cO_Y(D))_m\cong \widetilde H^{j-1}(V_{D,m};\C)\cong \C
+        H^j(Y,\cO_Y(D))_m\cong \widetilde H^{j-1}(V_{D,m};\C)
     \end{equation}
     と表せる．
     $D$を$-3D_6$に，$m$を$u=(0,-1,-1,0)$にとると，$\langle m,v_i\rangle<-a_i$を満たす$i$は$i=4,5,6$である．
@@ -466,26 +561,26 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
 \begin{proof}
     $\Lambda$には各直和因子$M_s$への射影$e_s$がある．これを同型を通じて$\End_Y(E)$へ送った元を$e'_s$とする．
     $E_s=e'_sE$とおくと$E=\bigoplus_{s\in S}E_s$なので，各$E_s$はベクトル束となる．
-    $f$は双有理なので，$\End_Y(E)$に$K=\operatorname{Frak}R$をテンソルするとサイズ$\rank E$の行列環になる．
+    $f$は双有理なので，$\End_Y(E)$に$K=\operatorname{Frac}R$をテンソルするとサイズ$\rank E$の行列環になる．
     $K$上の次元を$\Lambda\otimes_R K=\operatorname{Mat}_5(K)$と比較して，$(\rank E)^2=25$を得る．
     よって$\rank E=5$であり，$e_s\ne0$より各$E_s$は直線束となるしかない．
     
-    $L=E_{(0,0)}$とおき，$E'_s=E_s\otimes_R L^{-1}$とする．$E'_{(0,0)}=\cO_Y$より，
+    $L=E_{(0,0)}$とおき，$E'_s=E_s\otimes_{\cO_Y} L^{-1}$とする．$E'_{(0,0)}=\cO_Y$より，
     \begin{align}
         \Gamma(Y,E'_s)&\cong\Hom_Y(E'_{(0,0)},E'_s)\\
         &\cong \Hom_Y(E_{(0,0)},E_s)\\
-        &\cong e_sEe_{(0,0)}\\
+        &\cong e_s\End_Y(E)e_{(0,0)}\\
         &\cong \Hom_R(M_0,M_s)\\
         &\cong M_s
     \end{align}
-    である．よって余次元2以上の閉部分スキームを除いたアフィン開集合上で$E'_s$と$L_s$は一致し，したがって$E'_s\cong L_s$となる．
+    である．よって余次元2以上の閉部分スキームを除いた開集合上で$E'_s$と$L_s$は一致し，したがって$E'_s\cong L_s$となる．
     ゆえに，$E\cong L\otimes \mathcal T$が得られる．
 \end{proof}
 
 以上の2つの命題より，$\End_Y(E)\cong_R\Lambda$ならば$E$は部分傾束でないことがわかった．
 さらに，自己準同型環が$\Lambda$と$R$上森田同値になるようなベクトル束まで広げても部分傾束は得られないことを見る．
 
-\begin{Prop}
+\begin{Prop}\label{prop04}
     $E$を$Y$上のベクトル束とする．$\End_Y(E)$が$\Lambda$と$R$上森田同値なら，$E$は部分傾束ではない．
 \end{Prop}
 \begin{proof}
@@ -497,10 +592,10 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     よって，ある自然数$n$が存在して$P$は$C^{\oplus n}$の直和因子となり，射影子$e\in\End_C(C^{\oplus n})$によって$P=eC^{\oplus n}$と表せる．
     同型
     \begin{equation}
-        \End_C(C^{\oplus n})\cong\operatorname{Mat}_n(C^{\oplus n})\cong\End_Y(E^{\oplus n})
+        \End_C(C^{\oplus n})\cong\operatorname{Mat}_n(C)\cong\End_Y(E^{\oplus n})
     \end{equation}
-    を通じて$e$を$\End_Y(E^{\oplus n}$の元とみなし，$F=eE^{\oplus n}$と定める．
-    $Ext^i(F,F)$は$Ext^i(E^{\oplus n},E^{\oplus n})=0$の直和因子なので，$F$は部分傾束である．
+    を通じて$e$を$\End_Y(E^{\oplus n})$の元とみなし，$F=eE^{\oplus n}$と定める．
+    $Ext^i(F,F)$は$\Ext^i(E^{\oplus n},E^{\oplus n})=0$の直和因子なので，$F$は部分傾束である．
 
     一方，$F$はベクトル束$E^{\oplus n}$の直和因子なのでベクトル束であり，
     \begin{equation}
@@ -508,6 +603,9 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     \end{equation}
     であるから，Proposition \ref{nottilt}およびProposition \ref{vbuniq}より$F$は部分傾束になり得ず，これは矛盾である．
 \end{proof}
+
+Proposition \ref{prop01}，\ref{prop02}，\ref{prop03}，\ref{prop04}より，Theorem \ref{mainthm}が示された．
+
 
 % \section{Picard数1の場合の分類（仮）}
 % \subsection{3つの小解消}
@@ -875,6 +973,18 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
 
 
 \begin{thebibliography}{99}
+    \bibitem{batyrev}
+    V. V. Batyrev,
+    \emph{Non-Archimedean integrals and stringy Euler numbers of log-terminal pairs},
+    J. Eur. Math. Soc. \textbf{1} (1999), 5--33.
+    \url{https://ems.press/content/serial-article-files/31462}.
+
+    \bibitem{bs}
+    M. Blanco and F. Santos,
+    \emph{Lattice 3-polytopes with six lattice points},
+    SIAM J. Discrete Math. \textbf{30} (2016), no.~2, 687--717.
+    \url{https://doi.org/10.1137/15M1014462};
+    \url{https://arxiv.org/abs/1501.01055v1}.
 
     \bibitem{Broomhead}
     N. Broomhead,
@@ -899,6 +1009,36 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     Graduate Studies in Mathematics 124,
     American Mathematical Society, 2011.
 
+    \bibitem{dhz}
+    D. I. Dais, C. Haase and G. M. Ziegler,
+    \emph{All toric local complete intersection singularities admit projective crepant resolutions},
+    Tohoku Math. J. \textbf{53} (2001), 95--107.
+    \url{https://www.jstage.jst.go.jp/article/tmj/53/1/53_1_95/_pdf}.
+
+    \bibitem{hn26}
+    N. Hanihara and Y. Nakajima,
+    \emph{Non-commutative crepant resolutions via higher rank vector bundles},
+    arXiv:2611.35649v1 (2026).
+    \url{https://arxiv.org/abs/2611.35649v1}.
+
+    \bibitem{hara}
+    W. Hara,
+    \emph{On derived equivalence for Abuaf flop: mutation of non-commutative crepant resolutions and spherical twists},
+    Le Matematiche \textbf{77} (2022), no.~2, 329--371.
+    \url{https://doi.org/10.4418/2022.77.2.5}.
+
+    \bibitem{hh}
+    W. Hara and Y. Hirano,
+    \emph{Mutations of noncommutative crepant resolutions in geometric invariant theory},
+    Selecta Math. (N.S.) \textbf{30} (2024), article~70.
+    \url{https://doi.org/10.1007/s00029-024-00957-z}.
+
+    \bibitem{hm}
+    A. Higashitani and K. Matsushita,
+    \emph{Conic divisorial ideals and non-commutative crepant resolutions of edge rings of complete multipartite graphs},
+    J. Algebra \textbf{594} (2022), 685--711.
+    \url{https://doi.org/10.1016/j.jalgebra.2021.12.003}.
+
     \bibitem{IU}
     A. Ishii and K. Ueda,
     \emph{Dimer models and crepant resolutions},
@@ -916,6 +1056,31 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     Invent. Math. \textbf{197} (2014), 521--586;
     arXiv:1007.1296v4.
 
+    \bibitem{malter}
+    A. Malter,
+    \emph{Conic modules, secondary fans and non-commutative resolutions},
+    arXiv:2603.23945v1 (2026).
+    \url{https://arxiv.org/abs/2603.23945v1}.
+
+    \bibitem{ms25}
+    A. Malter and A. Sheshmani,
+    \emph{Towards non-commutative crepant resolutions of affine toric Gorenstein varieties},
+    arXiv:2509.11664v2 (2026年10月12日改訂).
+    \url{https://arxiv.org/abs/2509.11664v2}.
+
+    \bibitem{ms26}
+    A. Malter and A. Sheshmani,
+    \emph{Non-commutative crepant resolutions for (almost) simplicial toric algebras},
+    arXiv:2602.21802v1 (2026).
+    \url{https://arxiv.org/abs/2602.21802v1}.
+
+    \bibitem{nakajima}
+    Y. Nakajima,
+    \emph{Non-commutative crepant resolutions of Hibi rings with small class group},
+    J. Pure Appl. Algebra \textbf{223} (2019), 3461--3484.
+    \url{https://doi.org/10.1016/j.jpaa.2018.11.012};
+    \url{https://arxiv.org/abs/1801.05139v2}.
+
     \bibitem{perling}
     M. Perling,
     \emph{Divisorial cohomology vanishing on toric varieties},
@@ -923,7 +1088,7 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     \url{https://doi.org/10.4171/DM/331}.
     本文の参照番号は公刊版による。
     \url{https://ftp.gwdg.de/pub/misc/EMIS/journals/DMJDMV/vol-16/07.pdf}.
-
+    
     \bibitem{svdb}
     \v{S}. \v{S}penko and M. Van den Bergh,
     \emph{Non-commutative resolutions of quotient singularities for reductive groups},
@@ -931,11 +1096,45 @@ $f$がsmallであることから$\Sigma$の1次元錐の集合は$X$の扇のも
     \url{https://doi.org/10.1007/s00222-017-0723-7};
     \url{https://arxiv.org/abs/1502.05240v3}.
 
+   \bibitem{svdb3}
+    \v{S}. \v{S}penko and M. Van den Bergh,
+    \emph{Non-commutative crepant resolutions for some toric singularities II},
+    J. Noncommut. Geom. \textbf{14} (2020), 73--103.
+    \url{https://doi.org/10.4171/JNCG/359};
+    \url{https://arxiv.org/abs/1707.08245v3}.
+
+    \bibitem{svdbweak}
+    \v{S}. \v{S}penko and M. Van den Bergh, with an appendix by J. P. Bell,
+    \emph{On the noncommutative Bondal--Orlov conjecture for some toric varieties},
+    Math. Z. \textbf{300} (2022), 1055--1068.
+    \url{https://doi.org/10.1007/s00209-021-02910-8};
+    \url{https://arxiv.org/abs/1804.02881v1}.
+
+    \bibitem{tomonaga}
+    R. Tomonaga,
+    \emph{Non-commutative crepant resolutions of toric singularities with divisor class group of rank one},
+    arXiv:2510.26252v4 (2026年11月17日改訂).
+    \url{https://arxiv.org/abs/2510.26252v4}.
+
+    \bibitem{vdb93}
+    M. Van den Bergh,
+    \emph{Cohen-Macaulayness of semi-invariants for tori},
+    Trans. Amer. Math. Soc. \textbf{336} (1993), 557--580.
+    \url{https://doi.org/10.1090/S0002-9947-1993-1087057-3}.
+    著者公開版:
+    \url{https://cantate.be/site/onepar.pdf}. 
+
     \bibitem{vdb04}
     M. Van den Bergh,
     \emph{Non-commutative crepant resolutions},
     in \emph{The Legacy of Niels Henrik Abel}, Springer, Berlin, 2004, 749--770.
     \url{https://arxiv.org/abs/math/0211064}.
+
+    \bibitem{vdbsurvey}
+    M. Van den Bergh,
+    \emph{Non-commutative crepant resolutions, an overview},
+    arXiv:2207.09703v2 (2026年2月13日改訂).
+    \url{https://arxiv.org/abs/2207.09703v2}.
 
     \bibitem{wemyss}
     M. Wemyss,
